@@ -31,6 +31,7 @@ function createPlayer(name,marker) {
 const gameController = (function () {
     let currentPlayer = null;
     let gameActive = false;
+    let winner = null;
 
     //Create 2 players
     const player1 = createPlayer("ajayi", "X");
@@ -65,6 +66,7 @@ const gameController = (function () {
         const board = gameBoard.getBoard();
         if (!board.includes('')) {
             gameActive = false;
+            winner = null;
             return;
         }
 
@@ -89,6 +91,7 @@ const gameController = (function () {
                 && board[combination[1]] === currentPlayer.marker
                 && board[combination[2]] === currentPlayer.marker) {
                 gameActive = false;
+                winner = currentPlayer;
                 return true;
             }
         }
@@ -99,11 +102,61 @@ const gameController = (function () {
         return gameActive;
     }
 
+    const getWinner = function() {
+        return winner;
+    }
+
     return {
         getCurrentPlayer,
         startGame,
         playTurn,
-        isGameActive
+        isGameActive,
+        getWinner
     }
 })();
  
+
+const displayController = (function() {
+    //Render gameboard
+    const renderBoard = function() {
+        const board = gameBoard.getBoard();
+        const boardDiv = document.querySelector(".gameboard")
+
+        //Clear gameboard before render to prevent duplicates
+        boardDiv.innerHTML = "";
+
+        //Display content of gameboard
+        for (let i = 0; i < board.length; i++) {
+            const div = document.createElement("div");
+            div.addEventListener("click", () => {
+                if (gameController.isGameActive()) {
+                    gameController.playTurn(i);
+                }
+                renderBoard();
+            });
+            div.textContent = board[i];
+            boardDiv.appendChild(div);
+        }
+        displayResult();
+    }
+
+    //Display winner
+    const displayResult = function() {
+        if (!gameController.isGameActive()) {
+            const winner = gameController.getWinner();
+            const gameStatus = document.querySelector(".game-status");
+
+            if (winner !== null) {
+                gameStatus.textContent = `${winner.name} wins!`;
+            }
+            else if (winner === null) {
+                gameStatus.textContent = "A tie!"
+            }
+        }
+    }
+
+    return {
+        renderBoard,
+        displayResult
+    }
+})();
