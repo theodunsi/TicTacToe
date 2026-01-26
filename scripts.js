@@ -162,6 +162,11 @@ const displayController = (function() {
                 gameStatus.textContent = "A tie!"
             }
         }
+
+        //Display current players's turn
+        else {
+            gameStatus.textContent = `${gameController.getCurrentPlayer().name}'s turn`
+        }
     }
 
     const resetGame = function() {
@@ -175,7 +180,7 @@ const displayController = (function() {
             if (resetGame.textContent === "Start Game") {
                 console.log("Opening dialog...");
                 dialog.showModal();
-                resetGame.textContent = "Reset Game";
+                resetGame.textContent = "Play Again";
             }
             else {
                 gameController.startGame();
