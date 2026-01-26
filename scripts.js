@@ -32,16 +32,20 @@ const gameController = (function () {
     let currentPlayer = null;
     let gameActive = false;
     let winner = null;
-
-    //Create 2 players
-    const player1 = createPlayer("ajayi", "X");
-    const player2 = createPlayer("ope", "O");
+    let player1 = null;
+    let player2 = null;
 
     const getCurrentPlayer = function() {
         return currentPlayer;
     }
 
     const startGame = function() {
+        //Create players
+        let player1Input = document.getElementById("player1");      
+        let player2Input = document.getElementById("player2");
+        player1 = createPlayer(player1Input.value, "X");
+        player2 = createPlayer(player2Input.value, "O");
+
         //Reset the game
         gameBoard.resetBoard();
 
@@ -117,6 +121,10 @@ const gameController = (function () {
  
 
 const displayController = (function() {
+    const gameStatus = document.querySelector(".game-status");
+
+    // div.addEventListener("click", () => {
+
     //Render gameboard
     const renderBoard = function() {
         const board = gameBoard.getBoard();
@@ -142,10 +150,11 @@ const displayController = (function() {
 
     //Display winner
     const displayResult = function() {
+        //Once a game is over
         if (!gameController.isGameActive()) {
             const winner = gameController.getWinner();
-            const gameStatus = document.querySelector(".game-status");
 
+            //Check for win or tie
             if (winner !== null) {
                 gameStatus.textContent = `${winner.name} wins!`;
             }
@@ -155,8 +164,45 @@ const displayController = (function() {
         }
     }
 
+    const resetGame = function() {
+        const resetGame = document.querySelector(".reset-game")
+        const dialog = document.querySelector(".dialog");
+        const form = document.querySelector(".form");
+        const newGame = document.querySelector(".new-game");
+        
+        //Listener: Button Click
+        resetGame.addEventListener("click", () => { 
+            if (resetGame.textContent === "Start Game") {
+                console.log("Opening dialog...");
+                dialog.showModal();
+                resetGame.textContent = "Reset Game";
+            }
+            else {
+                gameController.startGame();
+                renderBoard();
+                gameStatus.textContent = "";
+            }
+        });
+
+        //Listener: Form Submit
+        form.addEventListener("submit", () => {
+            newGame.style.display = "block";
+            gameController.startGame();
+            renderBoard();
+            gameStatus.textContent = "";
+            dialog.close();
+        });
+
+        //Listener; New Game
+        newGame.addEventListener("click", () => {
+            dialog.showModal();
+        });
+    };
+    
+    resetGame();
+
     return {
         renderBoard,
-        displayResult
+        displayResult,
     }
 })();

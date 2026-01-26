@@ -6,9 +6,29 @@
     <title>TicTacToe</title>
     <link rel="stylesheet" href="styles.css">
     <script src="scripts.js" defer></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    </style>
 </head>
+
 <body>
     <div class="gameboard"></div>
     <p class="game-status"></p>
+    <button class="reset-game">Start Game</button>
+    <button class="new-game">New Game</button>
+
+    <dialog class="dialog">
+        <form class="form" method="dialog">
+            <div class="input-field">
+                <label for="player1"> Player 1 </label>
+                <input type="text" id="player1">
+            </div>
+            <div class="input-field">
+                <label for="player2"> Player 2</label>
+                <input type="text" id="player2">
+            </div>
+            <button class="submit" type="submit">Start Game</button>
+            </form>
+    </dialog>
 </body>
 </html>
