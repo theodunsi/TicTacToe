@@ -7,28 +7,45 @@
     <link rel="stylesheet" href="styles.css">
     <script src="scripts.js" defer></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Chewy&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
     </style>
 </head>
 
 <body>
-    <div class="gameboard"></div>
-    <p class="game-status"></p>
-    <button class="reset-game">Start Game</button>
-    <button class="new-game">New Game</button>
+    <div class="main-container">
+        <h1> Tic Tac Toe. </h1>
+        <div class="main-content"> 
+            <div class="gameboard"></div>
+            <p class="game-status"></p>
+            <div class="scores">
+                <p class="player1Score"></p>
+                <p class="player2Score"></p>
+            </div>
+            <div class="buttons">
+                <button class="reset-game">Start Game</button>
+                <button class="new-game">New Game</button>
+            </div>
+        </div>
+    </div>
 
     <dialog class="dialog">
         <form class="form" method="dialog">
+            <h2> Enter Player Names </h2>
             <div class="input-field">
-                <label for="player1"> Player 1 </label>
-                <input type="text" id="player1">
+                <label class="label" for="player1"> Player 1 </label>
+                <input class="input" type="text" id="player1" required>
             </div>
             <div class="input-field">
-                <label for="player2"> Player 2</label>
-                <input type="text" id="player2">
+                <label class="label" for="player2"> Player 2</label>
+                <input class="input" type="text" id="player2" required>
             </div>
             <button class="submit" type="submit">Start Game</button>
-            </form>
+        </form>
     </dialog>
+
+    <div class="footer">
+        <p> built with ❤️ by  <a href="https://github.com/theodunsi">odunsi</a> </p>
+    </div>
+
 </body>
 </html>

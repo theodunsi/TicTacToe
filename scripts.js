@@ -34,6 +34,8 @@ const gameController = (function () {
     let winner = null;
     let player1 = null;
     let player2 = null;
+    let player1Score = 0;
+    let player2Score = 0;
 
     const getCurrentPlayer = function() {
         return currentPlayer;
@@ -91,11 +93,19 @@ const gameController = (function () {
         const board = gameBoard.getBoard();
 
         for (combination of winningCombinations) {
+            //Possible winning combinations 
             if (board[combination[0]] === currentPlayer.marker
                 && board[combination[1]] === currentPlayer.marker
                 && board[combination[2]] === currentPlayer.marker) {
                 gameActive = false;
                 winner = currentPlayer;
+
+                //Track players' scores
+                if (winner === player1) {
+                    player1Score++;
+                } else if (winner === player2) {
+                    player2Score++;
+                }
                 return true;
             }
         }
@@ -110,20 +120,40 @@ const gameController = (function () {
         return winner;
     }
 
+    const getScores = function() {
+        return {
+            player1: {
+                name: player1.name,
+                score: player1Score
+            },
+            player2: {
+                name: player2.name,
+                score: player2Score  
+            }
+        }
+    }
+
+    const resetScores = function() {
+        player1Score = 0;
+        player2Score = 0;
+    }
+
     return {
         getCurrentPlayer,
         startGame,
         playTurn,
         isGameActive,
-        getWinner
+        getWinner,
+        getScores,
+        resetScores
     }
 })();
  
 
 const displayController = (function() {
     const gameStatus = document.querySelector(".game-status");
-
-    // div.addEventListener("click", () => {
+    gameStatus.style.color = "#FFFFFF";
+    gameStatus.style.fontSize = "18px";
 
     //Render gameboard
     const renderBoard = function() {
@@ -143,6 +173,9 @@ const displayController = (function() {
                 renderBoard();
             });
             div.textContent = board[i];
+            div.style.backgroundColor = "#EF4613";
+            div.style.borderRadius = "8px";
+            div.style.borderStyle = "none";
             boardDiv.appendChild(div);
         }
         displayResult();
@@ -167,6 +200,7 @@ const displayController = (function() {
         else {
             gameStatus.textContent = `${gameController.getCurrentPlayer().name}'s turn`
         }
+        displayScores();
     }
 
     const resetGame = function() {
@@ -178,14 +212,12 @@ const displayController = (function() {
         //Listener: Button Click
         resetGame.addEventListener("click", () => { 
             if (resetGame.textContent === "Start Game") {
-                console.log("Opening dialog...");
                 dialog.showModal();
                 resetGame.textContent = "Play Again";
             }
             else {
                 gameController.startGame();
                 renderBoard();
-                gameStatus.textContent = "";
             }
         });
 
@@ -193,8 +225,10 @@ const displayController = (function() {
         form.addEventListener("submit", () => {
             newGame.style.display = "block";
             gameController.startGame();
+            gameController.resetScores();
             renderBoard();
-            gameStatus.textContent = "";
+            displayResult();
+            displayScores();
             dialog.close();
         });
 
@@ -203,11 +237,26 @@ const displayController = (function() {
             dialog.showModal();
         });
     };
+
+    const displayScores = function() {
+        const player1Score = document.querySelector(".player1Score");
+        const player2Score = document.querySelector(".player2Score");
+        player1Score.style.color = "#FFFFFF";
+        player2Score.style.color = "#FFFFFF";
+
+        const scores = gameController.getScores();
+
+        player1Score.textContent  = `${scores.player1.name}: ${scores.player1.score}`;
+        player2Score.textContent  = `${scores.player2.name}: ${scores.player2.score}`;
+
+
+    };
     
     resetGame();
 
     return {
         renderBoard,
         displayResult,
+        displayScores
     }
 })();

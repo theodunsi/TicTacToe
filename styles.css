@@ -1,8 +1,65 @@
+* {
+    font-family: "Chewy", system-ui;
+}
+
+body {
+    background-color: #EF4613;
+}
+
+p, h1 {
+    padding: 0;
+    margin: 0;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+
+    /* Center the container */
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: white;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    border-style: none;
+    border-radius: 16px;
+    background-color: #78230A;
+}
+
 .gameboard {
     display: grid;
     grid-template-columns: repeat(3, 100px);
     grid-template-rows: repeat(3, 100px);
-    gap: 5px;
+    gap: 4px;
+}
+
+.scores {
+    display: flex;
+    gap: 12px;
+}
+
+.scores > p {
+    font-size: 18px;
+}
+
+.buttons {
+    display: flex;
+    gap: 8px;
 }
 
 .gameboard div {
@@ -12,18 +69,97 @@
     align-items: center;
     font-size: 48px;
     cursor: pointer;
+    color: white;
 }
 
 .reset-game, .new-game {
+    width: 150px;
     font-size: 16px;
     line-height: 18px;
-    padding: 12px 20px;
+    padding: 16px 24px;
+    border-style: none;
+    border-radius: 8px;
+    background-color: #EF4613;
+    color: #FFFFFF;
+}
+
+.dialog[open] {
+    background-color: #EF4613;
+    padding: 20px;
+    border-style: none;
+    border-radius: 10px;
+}
+
+dialog::backdrop {
+    background-color: rgba(80, 23, 6, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: white;
+    margin: 0;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    font-size: 16px;
+    color: white;
+}
+
+.input {
+    padding-left: 12px;
+    font-size: 16px;
+    width: 240px;
+    height: 40px;
     border-style: none;
     border-radius: 6px;
-    background-color: #0969DA;
-    color: white;
+}
+
+.submit {
+    height: 40px;
+    font-size: 16px;
+    line-height: 18px;
+    border-style: none;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #EF4613;
 }
 
 .new-game {
     display: none;
+}
+
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    background-color: #78230A;
+    padding: 12px;
+
+    position: fixed;
+    bottom: 0%;
+    left: 0%;
+}
+
+.footer > p, .footer > p a {
+    color: white;
+    font-size: 14px;
+}
+
+.footer > p a:hover {
+    color: rgba(255, 255, 255, 0.7);
 }
